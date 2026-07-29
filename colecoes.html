@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coleções — Camilla Pimenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css" />
+<style>
+  .page-head{padding:clamp(28px,5vh,52px) var(--pad) clamp(46px,8vh,86px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,90px);align-items:end;border-bottom:1px solid var(--line);}
+  .page-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,7rem);line-height:.96;margin-top:.2em;}
+  .page-head h1 em{font-style:italic;}
+  .page-head .lede{color:#4D5B57;font-size:1.04rem;max-width:44ch;}
+  .page-head .count{margin-top:20px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+
+  .coll-list{padding:clamp(50px,9vh,110px) var(--pad) 0;display:flex;flex-direction:column;gap:clamp(70px,12vh,150px);}
+  .coll-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px);align-items:center;}
+  .coll-row:nth-child(even) .coll-media{order:2;}
+  .coll-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-warm);}
+  .coll-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);}
+  .coll-row:hover .coll-media img{transform:scale(1.045);}
+  .coll-num{position:absolute;top:0;left:0;z-index:2;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.5rem;padding:14px 20px 12px;}
+  .coll-body h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;margin:.22em 0 .5em;}
+  .coll-body h2 em{font-style:italic;}
+  .coll-body p{color:#4D5B57;max-width:44ch;margin-bottom:1.4em;}
+  .coll-facts{display:flex;gap:34px;margin:0 0 34px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap;}
+  .coll-facts .f{display:flex;flex-direction:column;gap:2px;}
+  .coll-facts .f b{font-family:var(--serif);font-size:1.5rem;font-weight:400;}
+  .coll-facts .f span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+
+  .jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;}
+  .jump a{padding:10px 18px;border:1px solid var(--line);border-radius:40px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:background .35s,color .35s,border-color .35s;}
+  .jump a:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+  .where{padding:clamp(70px,12vh,140px) var(--pad) clamp(40px,7vh,80px);}
+  .where-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,90px);align-items:end;margin-bottom:clamp(34px,6vh,60px);}
+  .where-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4rem);line-height:1;margin-top:.2em;}
+  .where-head p{color:#4D5B57;max-width:46ch;}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .rev{background:var(--bg);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:6px;transition:background .4s;}
+  .rev:hover{background:var(--bg-warm);}
+  .rev b{font-family:var(--serif);font-weight:500;font-size:1.4rem;}
+  .rev .city{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+  .rev .at{margin-top:10px;font-size:.9rem;color:var(--accent);}
+  .rev-note{margin-top:22px;font-size:.82rem;color:var(--muted);}
+
+  .apply{position:relative;padding:clamp(80px,13vh,150px) var(--pad);background:var(--bg-warm);}
+  .apply-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,90px);align-items:start;max-width:1240px;margin:0 auto;}
+  .apply h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.02;margin:.24em 0 .7em;}
+  .apply h2 em{font-style:italic;}
+  .apply ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:34px;}
+  .apply li{position:relative;padding-left:26px;color:#4D5B57;}
+  .apply li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;background:var(--gold);transform:rotate(45deg);}
+  .apply .note{font-size:.9rem;color:var(--muted);max-width:38ch;}
+  .form-card{background:var(--bg);border:1px solid var(--line);padding:clamp(26px,3.4vw,44px);}
+  .form-card .fc-head{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:26px;}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .field input{width:100%;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.5);padding:13px 16px;font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--ink);transition:border-color .45s,background .45s,box-shadow .45s;}
+  .field input:hover{border-color:#C2CBC7;}
+  .field input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.03);}
+  .field.err input{border-color:#B5544A;}
+  .field .hint{margin-top:7px;font-size:.76rem;color:#B5544A;display:none;}
+  .field.err .hint{display:block;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-card .btn{width:100%;margin-top:8px;}
+  .form-ok{display:none;padding:16px 0 0;font-size:.92rem;color:var(--accent);}
+  .form-card.sent .form-ok{display:block;}
+
+  .cta-band{position:relative;margin-top:clamp(80px,13vh,150px);padding:clamp(90px,15vh,170px) var(--pad);text-align:center;color:#fff;overflow:hidden;background:var(--teal-dark);}
+  .cta-band::before{content:"";position:absolute;inset:0;background:url('patterns/diamond-gold-trans.png') center/440px repeat;opacity:.08;}
+  .cta-band .inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta-band h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.05;margin:.3em 0 .5em;}
+  .cta-band p{color:rgba(255,255,255,.82);margin-bottom:2.2em;}
+  .cta-band .kicker{color:var(--gold);}
+  .cta-band .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55);}
+  .cta-band .btn-ghost:hover{background:#F4EFE6;color:var(--ink);border-color:#F4EFE6;}
+
+  @media(max-width:900px){
+    .page-head{grid-template-columns:1fr;gap:26px;}
+    .coll-row{grid-template-columns:1fr;gap:26px;}
+    .coll-row:nth-child(even) .coll-media{order:0;}
+    .where-head{grid-template-columns:1fr;gap:22px;}
+    .rev-grid{grid-template-columns:1fr;}
+    .apply-inner{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){.form-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="Camilla Pimenta"><img src="images/logo-dark.png" alt="Camilla Pimenta" /></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+    <span class="menu-label">Menu</span>
+    <span class="menu-icon"><i></i><i></i></span>
+  </button>
+</header>
+
+<div class="overlay-menu" id="overlayMenu" aria-hidden="true">
+  <div class="om-bg"></div>
+  <div class="om-inner">
+    <nav class="om-links" aria-label="Menu principal">
+      <a href="nossa-historia.html" data-img="images/locket-hands.jpg" data-num="01"><span class="om-line"><span>Nossa História</span></span></a>
+      <a href="revendedores.html" data-img="images/camilla-hero-revenda.jpg" data-num="02"><span class="om-line"><span>Revendedoras</span></span></a>
+      <a class="current" href="colecoes.html" data-img="images/amazonite-drop.jpg" data-num="03"><span class="om-line"><span>Coleções</span></span></a>
+      <a href="atelier.html" data-img="images/moonstone-hold.jpg" data-num="04"><span class="om-line"><span>O Atelier</span></span></a>
+      <a href="contato.html" data-img="images/necklace-pink.jpg" data-num="05"><span class="om-line"><span>Contato</span></span></a>
+    </nav>
+    <div class="om-aside">
+      <div class="om-preview"><div class="om-preview-img" id="omPreview"></div></div>
+      <div class="om-foot">
+        <div class="om-foot-col">
+          <span class="om-foot-label">Atendimento</span>
+          <a href="https://www.instagram.com/camillapimenta_semijoias/" target="_blank" rel="noopener">Instagram</a>
+          <a href="contato.html">WhatsApp</a>
+        </div>
+        <div class="om-foot-col">
+          <span class="om-foot-label">Contato</span>
+          <span>contato@camillapimenta.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="crumb" aria-label="Você está em">
+  <a href="index.html">Início</a><span>/</span>
+  <a href="colecoes.html">Coleções</a>
+</nav>
+
+<main data-screen-label="Coleções">
+
+  <section class="page-head">
+    <div>
+      <p class="kicker">As Coleções</p>
+      <h1>Estilo é uma extensão<br>da <em>identidade</em></h1>
+    </div>
+    <div>
+      <p class="lede">Cada coleção nasce de um momento, de uma intenção, de um olhar. São criações em tiragem limitada, desenvolvidas para compor, destacar e transformar o estilo de quem usa. Mais do que acompanhar tendências, cada coleção expressa uma identidade.</p>
+      <p class="count">3 coleções · 18 peças disponíveis</p>
+      <div class="jump">
+        <a href="#colecoes">Coleções</a>
+        <a href="#onde-comprar">Onde comprar</a>
+        <a href="#seja-revendedora">Seja revendedora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="coll-list" id="colecoes">
+
+    <article class="coll-row reveal" data-screen-label="Coleção Raízes">
+      <div class="coll-media">
+        <span class="coll-num serif">01</span>
+        <img src="images/malachite.jpg" alt="Coleção Raízes" />
+      </div>
+      <div class="coll-body">
+        <p class="kicker">Coleção 01</p>
+        <h2>Raízes</h2>
+        <p>Verdes profundos, malaquita e pedras de terra. Peças de presença, para quem gosta de ser notada pelo detalhe — e não pelo brilho fácil.</p>
+        <div class="coll-facts">
+          <div class="f"><b>6</b><span>Peças</span></div>
+          <div class="f"><b>Ouro 18k</b><span>Banho</span></div>
+          <div class="f"><b>R$ 189+</b><span>A partir de</span></div>
+        </div>
+        <a class="btn btn-primary" href="colecao.html?c=raizes">Ver peças</a>
+      </div>
+    </article>
+
+    <article class="coll-row reveal" data-screen-label="Coleção Natural Stone">
+      <div class="coll-media">
+        <span class="coll-num serif">02</span>
+        <img src="images/natural-stone.jpg" alt="Coleção Natural Stone" />
+      </div>
+      <div class="coll-body">
+        <p class="kicker">Coleção 02</p>
+        <h2>Natural <em>Stone</em></h2>
+        <p>Amazonita, pedra da lua e quartzo em cortes irregulares. Nenhuma peça é igual à outra — a pedra decide o desenho final.</p>
+        <div class="coll-facts">
+          <div class="f"><b>6</b><span>Peças</span></div>
+          <div class="f"><b>Naturais</b><span>Pedras</span></div>
+          <div class="f"><b>R$ 219+</b><span>A partir de</span></div>
+        </div>
+        <a class="btn btn-primary" href="colecao.html?c=natural-stone">Ver peças</a>
+      </div>
+    </article>
+
+    <article class="coll-row reveal" data-screen-label="Coleção CP">
+      <div class="coll-media">
+        <span class="coll-num serif">03</span>
+        <img src="images/pearl-chain-worn.jpg" alt="Coleção CP" />
+      </div>
+      <div class="coll-body">
+        <p class="kicker">Coleção 03 · New</p>
+        <h2>CP</h2>
+        <p>A coleção assinatura da casa: pérolas de água doce e correntes finas que se sobrepõem. Feita para camadas — e para o dia inteiro.</p>
+        <div class="coll-facts">
+          <div class="f"><b>6</b><span>Peças</span></div>
+          <div class="f"><b>Limitada</b><span>Produção</span></div>
+          <div class="f"><b>R$ 249+</b><span>A partir de</span></div>
+        </div>
+        <a class="btn btn-primary" href="colecao.html?c=cp">Ver peças</a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="where" id="onde-comprar" data-screen-label="Onde comprar">
+    <div class="where-head reveal">
+      <div>
+        <p class="kicker">Onde comprar</p>
+        <h2>Onde encontrar<br>Camilla <em>Pimenta</em></h2>
+      </div>
+      <div>
+        <p>Trabalhamos com parceiros que compartilham do nosso olhar — valorizando curadoria, estilo e experiência. Encontre o ponto de venda mais próximo ou fale diretamente com uma de nossas revendedoras.</p>
+      </div>
+    </div>
+    <div class="rev-grid reveal">
+      <div class="rev"><b class="serif">Nome da revendedora</b><span class="city">São Paulo · SP</span><a class="at" href="https://www.instagram.com/" target="_blank" rel="noopener">@usuario</a></div>
+      <div class="rev"><b class="serif">Nome da revendedora</b><span class="city">Bragança Paulista · SP</span><a class="at" href="https://www.instagram.com/" target="_blank" rel="noopener">@usuario</a></div>
+      <div class="rev"><b class="serif">Nome da revendedora</b><span class="city">Campinas · SP</span><a class="at" href="https://www.instagram.com/" target="_blank" rel="noopener">@usuario</a></div>
+      <div class="rev"><b class="serif">Nome da revendedora</b><span class="city">Belo Horizonte · MG</span><a class="at" href="https://www.instagram.com/" target="_blank" rel="noopener">@usuario</a></div>
+      <div class="rev"><b class="serif">Nome da revendedora</b><span class="city">Rio de Janeiro · RJ</span><a class="at" href="https://www.instagram.com/" target="_blank" rel="noopener">@usuario</a></div>
+      <div class="rev"><b class="serif">Nome da revendedora</b><span class="city">Curitiba · PR</span><a class="at" href="https://www.instagram.com/" target="_blank" rel="noopener">@usuario</a></div>
+    </div>
+    <p class="rev-note">Lista de exemplo — envie os nomes, cidades e @ das revendedoras para publicarmos os dados reais.</p>
+  </section>
+
+  <section class="apply" id="seja-revendedora" data-screen-label="Seja um revendedor">
+    <div class="apply-inner">
+      <div class="reveal">
+        <p class="kicker">Seja um revendedor</p>
+        <h2>Se você <em>se reconhece</em> aqui</h2>
+        <ul>
+          <li>valoriza estética e identidade</li>
+          <li>atua com moda, acessórios ou lifestyle</li>
+          <li>deseja se diferenciar no ponto de venda</li>
+        </ul>
+        <p class="note">Preencha seus dados e nossa equipe entrará em contato.</p>
+      </div>
+      <form class="form-card reveal" id="revForm" novalidate>
+        <p class="fc-head">Cadastro de revenda</p>
+        <div class="field">
+          <label for="r-nome">Nome</label>
+          <input id="r-nome" name="nome" type="text" required placeholder="Seu nome completo" />
+          <span class="hint">Preencha seu nome.</span>
+        </div>
+        <div class="field">
+          <label for="r-loja">Nome da loja</label>
+          <input id="r-loja" name="loja" type="text" required placeholder="Como a loja se chama" />
+          <span class="hint">Preencha o nome da loja.</span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="r-tel">Telefone</label>
+            <input id="r-tel" name="telefone" type="tel" required placeholder="(11) 90000-0000" />
+            <span class="hint">Preencha o telefone.</span>
+          </div>
+          <div class="field">
+            <label for="r-cidade">Cidade</label>
+            <input id="r-cidade" name="cidade" type="text" required placeholder="Cidade / UF" />
+            <span class="hint">Preencha a cidade.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-insta">Instagram</label>
+          <input id="r-insta" name="instagram" type="text" required placeholder="@dalojaoudevoce" />
+          <span class="hint">Preencha o Instagram.</span>
+        </div>
+        <button class="btn btn-primary" type="submit">Quero revender</button>
+        <p class="form-ok">Recebemos seus dados — nossa equipe entra em contato em até 2 dias úteis.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <button class="to-top" id="toTop" aria-label="Voltar ao topo">
+    <span class="tt-ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13V3M3 8l5-5 5 5"/></svg></span>
+    <span class="tt-label">Voltar ao topo</span>
+  </button>
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo"><img src="images/logo-gold.png" alt="Camilla Pimenta" /></div>
+      <p class="tag serif">Entre o artesanal e o eterno.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Navegação</h5>
+      <a href="nossa-historia.html">Nossa História</a>
+      <a href="atelier.html">O Atelier</a>
+      <a href="colecoes.html">Coleções</a>
+      <a href="revendedores.html">Revendedoras</a>
+    </div>
+    <div class="foot-col">
+      <h5>Contato</h5>
+      <a href="https://www.instagram.com/camillapimenta_semijoias/" target="_blank" rel="noopener">Instagram</a>
+      <a href="contato.html">WhatsApp</a>
+      <p>contato@camillapimenta.com</p>
+    </div>
+    <div class="foot-col">
+      <h5>Local</h5>
+      <p>Atendimento por agendamento<br>e revenda em todo o Brasil.</p>
+      <a href="revendedores.html">Seja uma revendedora</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Camilla Pimenta Semijoias</span>
+    <span>Feito à mão, com intenção.</span>
+  </div>
+</footer>
+
+<script>
+  // Formulário de revenda
+  (function(){
+    const form = document.getElementById('revForm');
+    if(!form) return;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll('input[required]').forEach(inp => {
+        const bad = !inp.value.trim();
+        inp.closest('.field').classList.toggle('err', bad);
+        if(bad) ok = false;
+      });
+      if(!ok) return;
+      form.classList.add('sent');
+      form.querySelectorAll('input').forEach(i => { i.value = ''; i.blur(); });
+    });
+    form.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => inp.closest('.field').classList.remove('err')));
+  })();
+</script>
+<script src="shell.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

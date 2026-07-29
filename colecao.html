@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coleção — Camilla Pimenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css" />
+<style>
+  .coll{display:none;}
+  .coll.active{display:block;}
+  .coll-hero{position:relative;padding:clamp(30px,5vh,56px) var(--pad) clamp(40px,7vh,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,90px);align-items:end;border-bottom:1px solid var(--line);}
+  .coll-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7.5vw,6.4rem);line-height:.96;margin-top:.18em;}
+  .coll-hero h1 em{font-style:italic;}
+  .coll-hero .lede{color:#4D5B57;font-size:1.02rem;max-width:44ch;}
+  .coll-hero .meta{margin-top:18px;display:flex;gap:26px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap;}
+
+  .bar{position:sticky;top:60px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);background:rgba(251,250,247,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{padding:10px 18px;border:1px solid var(--line);background:none;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border-radius:40px;cursor:none;transition:background .35s,color .35s,border-color .35s;}
+  .chip:hover{border-color:var(--accent);color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .bar .n{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+
+  .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,42px) clamp(16px,2vw,32px);padding:clamp(40px,7vh,80px) var(--pad) clamp(70px,11vh,130px);}
+  .p-card{display:block;}
+  .p-card.hide{display:none;}
+  .p-card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-warm);}
+  .p-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
+  .p-card:hover .ph img{transform:scale(1.05);}
+  .p-tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(251,250,247,.94);color:var(--ink);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;}
+  .p-card h3{font-family:var(--serif);font-weight:500;font-size:1.34rem;margin:16px 0 3px;transition:color .3s;}
+  .p-card:hover h3{color:var(--accent);}
+  .p-card .cat{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+  .p-card .price{font-size:.94rem;color:var(--ink);margin-top:7px;}
+  .p-card .price span{font-size:.8rem;color:var(--muted);margin-left:8px;}
+  .empty-note{grid-column:1 / -1;padding:40px 0;color:var(--muted);font-size:.95rem;}
+
+  .other{padding:clamp(60px,10vh,120px) var(--pad);border-top:1px solid var(--line);}
+  .other h4{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.4rem);margin:.3em 0 clamp(26px,4vh,44px);}
+  .other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);}
+  .other-card .ph{aspect-ratio:16/11;overflow:hidden;background:var(--bg-warm);}
+  .other-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
+  .other-card:hover .ph img{transform:scale(1.05);}
+  .other-card h5{font-family:var(--serif);font-weight:500;font-size:1.24rem;margin:14px 0 2px;}
+  .other-card span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+
+  @media(max-width:900px){
+    .coll-hero{grid-template-columns:1fr;gap:24px;}
+    .p-grid{grid-template-columns:1fr 1fr;}
+    .other-grid{grid-template-columns:1fr;}
+    .bar{top:56px;}
+  }
+  @media(max-width:560px){.p-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="Camilla Pimenta"><img src="images/logo-dark.png" alt="Camilla Pimenta" /></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+    <span class="menu-label">Menu</span>
+    <span class="menu-icon"><i></i><i></i></span>
+  </button>
+</header>
+
+<div class="overlay-menu" id="overlayMenu" aria-hidden="true">
+  <div class="om-bg"></div>
+  <div class="om-inner">
+    <nav class="om-links" aria-label="Menu principal">
+      <a href="nossa-historia.html" data-img="images/locket-hands.jpg" data-num="01"><span class="om-line"><span>Nossa História</span></span></a>
+      <a href="revendedores.html" data-img="images/camilla-hero-revenda.jpg" data-num="02"><span class="om-line"><span>Revendedoras</span></span></a>
+      <a class="current" href="colecoes.html" data-img="images/amazonite-drop.jpg" data-num="03"><span class="om-line"><span>Coleções</span></span></a>
+      <a href="atelier.html" data-img="images/moonstone-hold.jpg" data-num="04"><span class="om-line"><span>O Atelier</span></span></a>
+      <a href="contato.html" data-img="images/necklace-pink.jpg" data-num="05"><span class="om-line"><span>Contato</span></span></a>
+    </nav>
+    <div class="om-aside">
+      <div class="om-preview"><div class="om-preview-img" id="omPreview"></div></div>
+      <div class="om-foot">
+        <div class="om-foot-col">
+          <span class="om-foot-label">Atendimento</span>
+          <a href="https://www.instagram.com/camillapimenta_semijoias/" target="_blank" rel="noopener">Instagram</a>
+          <a href="contato.html">WhatsApp</a>
+        </div>
+        <div class="om-foot-col">
+          <span class="om-foot-label">Contato</span>
+          <span>contato@camillapimenta.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="crumb" aria-label="Você está em">
+  <a href="index.html">Início</a><span>/</span>
+  <a href="colecoes.html">Coleções</a><span>/</span>
+  <a href="#" id="crumbNow">Raízes</a>
+</nav>
+
+<main>
+
+  <!-- COLEÇÃO 01 · RAÍZES -->
+  <section class="coll" data-coll="raizes" data-name="Raízes" data-screen-label="Coleção Raízes — lista">
+    <div class="coll-hero">
+      <div>
+        <p class="kicker">Coleção 01</p>
+        <h1>Raízes</h1>
+      </div>
+      <div>
+        <p class="lede">Verdes profundos, malaquita e pedras de terra em correntes banhadas a ouro 18k. Peças de presença, para quem gosta de ser notada pelo detalhe.</p>
+        <div class="meta"><span>6 peças</span><span>Ouro 18k</span><span>Feito à mão</span></div>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="chips" role="group" aria-label="Filtrar por categoria">
+        <button class="chip" aria-pressed="true" data-cat="todos">Todos</button>
+        <button class="chip" aria-pressed="false" data-cat="colares">Colares</button>
+        <button class="chip" aria-pressed="false" data-cat="brincos">Brincos</button>
+        <button class="chip" aria-pressed="false" data-cat="pingentes">Pingentes</button>
+      </div>
+      <span class="n"><b class="cnt">6</b> peças</span>
+    </div>
+    <div class="p-grid">
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><span class="p-tag">Últimas peças</span><img src="images/malachite.jpg" alt="Colar Raiz Verde" /></div>
+        <h3 class="serif">Colar Raiz Verde</h3>
+        <p class="cat">Colar · Malaquita</p>
+        <p class="price">R$ 329 <span>3x R$ 109,67</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="pingentes">
+        <div class="ph"><img src="images/medallion-denim.jpg" alt="Medalhão Terra" /></div>
+        <h3 class="serif">Medalhão Terra</h3>
+        <p class="cat">Pingente · Ouro 18k</p>
+        <p class="price">R$ 289 <span>3x R$ 96,33</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="pingentes">
+        <div class="ph"><img src="images/locket-hands.jpg" alt="Relicário Semente" /></div>
+        <h3 class="serif">Relicário Semente</h3>
+        <p class="cat">Pingente · Relicário</p>
+        <p class="price">R$ 379 <span>3x R$ 126,33</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/natural-stone.jpg" alt="Colar Pedra Bruta" /></div>
+        <h3 class="serif">Colar Pedra Bruta</h3>
+        <p class="cat">Colar · Pedra natural</p>
+        <p class="price">R$ 259 <span>3x R$ 86,33</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="brincos">
+        <div class="ph"><img src="images/eye-earring.jpg" alt="Brinco Olho d'Água" /></div>
+        <h3 class="serif">Brinco Olho d'Água</h3>
+        <p class="cat">Brinco · Ouro 18k</p>
+        <p class="price">R$ 189 <span>3x R$ 63,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="pingentes">
+        <div class="ph"><img src="images/pendant-delicate.jpg" alt="Pingente Fio" /></div>
+        <h3 class="serif">Pingente Fio</h3>
+        <p class="cat">Pingente · Delicado</p>
+        <p class="price">R$ 199 <span>3x R$ 66,33</span></p>
+      </a>
+    </div>
+  </section>
+
+  <!-- COLEÇÃO 02 · NATURAL STONE -->
+  <section class="coll" data-coll="natural-stone" data-name="Natural Stone" data-screen-label="Coleção Natural Stone — lista">
+    <div class="coll-hero">
+      <div>
+        <p class="kicker">Coleção 02</p>
+        <h1>Natural <em>Stone</em></h1>
+      </div>
+      <div>
+        <p class="lede">Amazonita, pedra da lua e quartzo em cortes irregulares. Nenhuma peça é igual à outra — a pedra decide o desenho final.</p>
+        <div class="meta"><span>6 peças</span><span>Pedras naturais</span><span>Peça única</span></div>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="chips" role="group" aria-label="Filtrar por categoria">
+        <button class="chip" aria-pressed="true" data-cat="todos">Todos</button>
+        <button class="chip" aria-pressed="false" data-cat="colares">Colares</button>
+        <button class="chip" aria-pressed="false" data-cat="brincos">Brincos</button>
+        <button class="chip" aria-pressed="false" data-cat="aneis">Anéis</button>
+      </div>
+      <span class="n"><b class="cnt">6</b> peças</span>
+    </div>
+    <div class="p-grid">
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><span class="p-tag">Mais vendido</span><img src="images/amazonite-drop.jpg" alt="Colar Amazonita" /></div>
+        <h3 class="serif">Colar Amazonita</h3>
+        <p class="cat">Colar · Amazonita</p>
+        <p class="price">R$ 349 <span>3x R$ 116,33</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="aneis">
+        <div class="ph"><img src="images/moonstone-hold.jpg" alt="Anel Pedra da Lua" /></div>
+        <h3 class="serif">Anel Pedra da Lua</h3>
+        <p class="cat">Anel · Pedra da lua</p>
+        <p class="price">R$ 279 <span>3x R$ 93,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/pearls-aqua.jpg" alt="Colar Água" /></div>
+        <h3 class="serif">Colar Água</h3>
+        <p class="cat">Colar · Quartzo azul</p>
+        <p class="price">R$ 389 <span>3x R$ 129,67</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/necklace-pink.jpg" alt="Colar Quartzo Rosa" /></div>
+        <h3 class="serif">Colar Quartzo Rosa</h3>
+        <p class="cat">Colar · Quartzo rosa</p>
+        <p class="price">R$ 299 <span>3x R$ 99,67</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="brincos">
+        <div class="ph"><img src="images/earring-navy.jpg" alt="Brinco Navy" /></div>
+        <h3 class="serif">Brinco Navy</h3>
+        <p class="cat">Brinco · Pedra escura</p>
+        <p class="price">R$ 219 <span>3x R$ 73,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/natural-stone.jpg" alt="Colar Pedra Natural" /></div>
+        <h3 class="serif">Colar Pedra Natural</h3>
+        <p class="cat">Colar · Pedra bruta</p>
+        <p class="price">R$ 259 <span>3x R$ 86,33</span></p>
+      </a>
+    </div>
+  </section>
+
+  <!-- COLEÇÃO 03 · CP -->
+  <section class="coll" data-coll="cp" data-name="CP" data-screen-label="Coleção CP — lista">
+    <div class="coll-hero">
+      <div>
+        <p class="kicker">Coleção 03 · New</p>
+        <h1>CP</h1>
+      </div>
+      <div>
+        <p class="lede">A coleção assinatura da casa: pérolas de água doce e correntes finas que se sobrepõem. Feita para camadas — e para o dia inteiro.</p>
+        <div class="meta"><span>6 peças</span><span>Pérolas de água doce</span><span>Produção limitada</span></div>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="chips" role="group" aria-label="Filtrar por categoria">
+        <button class="chip" aria-pressed="true" data-cat="todos">Todos</button>
+        <button class="chip" aria-pressed="false" data-cat="colares">Colares</button>
+        <button class="chip" aria-pressed="false" data-cat="conjuntos">Conjuntos</button>
+      </div>
+      <span class="n"><b class="cnt">6</b> peças</span>
+    </div>
+    <div class="p-grid">
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><span class="p-tag">Novidade</span><img src="images/pearl-chain-worn.jpg" alt="Colar Maré" /></div>
+        <h3 class="serif">Colar Maré</h3>
+        <p class="cat">Colar · Pérolas</p>
+        <p class="price">R$ 349 <span>3x R$ 116,33</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/pearl-chain-detail.jpg" alt="Cacho de Pérolas" /></div>
+        <h3 class="serif">Cacho de Pérolas</h3>
+        <p class="cat">Colar · Pérolas</p>
+        <p class="price">R$ 399 <span>3x R$ 133,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="conjuntos">
+        <div class="ph"><img src="images/pearls-layered.jpg" alt="Conjunto Camadas" /></div>
+        <h3 class="serif">Conjunto Camadas</h3>
+        <p class="cat">Conjunto · 3 peças</p>
+        <p class="price">R$ 549 <span>3x R$ 183,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/campaign-hero.jpg" alt="Colar Assinatura CP" /></div>
+        <h3 class="serif">Colar Assinatura CP</h3>
+        <p class="cat">Colar · Edição limitada</p>
+        <p class="price">R$ 459 <span>3x R$ 153,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="colares">
+        <div class="ph"><img src="images/hero-campaign.jpg" alt="Colar Duo" /></div>
+        <h3 class="serif">Colar Duo</h3>
+        <p class="cat">Colar · Sobreposição</p>
+        <p class="price">R$ 429 <span>3x R$ 143,00</span></p>
+      </a>
+      <a class="p-card reveal" href="produto.html" data-cat="conjuntos">
+        <div class="ph"><img src="images/camilla-hero-revenda.jpg" alt="Conjunto Luz" /></div>
+        <h3 class="serif">Conjunto Luz</h3>
+        <p class="cat">Conjunto · Colar + anel</p>
+        <p class="price">R$ 249 <span>3x R$ 83,00</span></p>
+      </a>
+    </div>
+  </section>
+
+  <section class="other">
+    <p class="kicker">Continuar navegando</p>
+    <h4 class="serif">Outras coleções</h4>
+    <div class="other-grid" id="otherGrid">
+      <a class="other-card" href="colecao.html?c=raizes" data-coll="raizes">
+        <div class="ph"><img src="images/malachite.jpg" alt="Coleção Raízes" /></div>
+        <h5 class="serif">Raízes</h5>
+        <span>Coleção 01 · 6 peças</span>
+      </a>
+      <a class="other-card" href="colecao.html?c=natural-stone" data-coll="natural-stone">
+        <div class="ph"><img src="images/natural-stone.jpg" alt="Coleção Natural Stone" /></div>
+        <h5 class="serif">Natural Stone</h5>
+        <span>Coleção 02 · 6 peças</span>
+      </a>
+      <a class="other-card" href="colecao.html?c=cp" data-coll="cp">
+        <div class="ph"><img src="images/pearl-chain-worn.jpg" alt="Coleção CP" /></div>
+        <h5 class="serif">CP</h5>
+        <span>Coleção 03 · 6 peças</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <button class="to-top" id="toTop" aria-label="Voltar ao topo">
+    <span class="tt-ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13V3M3 8l5-5 5 5"/></svg></span>
+    <span class="tt-label">Voltar ao topo</span>
+  </button>
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo"><img src="images/logo-gold.png" alt="Camilla Pimenta" /></div>
+      <p class="tag serif">Entre o artesanal e o eterno.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Navegação</h5>
+      <a href="nossa-historia.html">Nossa História</a>
+      <a href="atelier.html">O Atelier</a>
+      <a href="colecoes.html">Coleções</a>
+      <a href="revendedores.html">Revendedoras</a>
+    </div>
+    <div class="foot-col">
+      <h5>Contato</h5>
+      <a href="https://www.instagram.com/camillapimenta_semijoias/" target="_blank" rel="noopener">Instagram</a>
+      <a href="contato.html">WhatsApp</a>
+      <p>contato@camillapimenta.com</p>
+    </div>
+    <div class="foot-col">
+      <h5>Local</h5>
+      <p>Atendimento por agendamento<br>e revenda em todo o Brasil.</p>
+      <a href="revendedores.html">Seja uma revendedora</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Camilla Pimenta Semijoias</span>
+    <span>Feito à mão, com intenção.</span>
+  </div>
+</footer>
+
+<script>
+  // Qual coleção mostrar (?c=slug)
+  (function(){
+    const colls = [...document.querySelectorAll('.coll')];
+    const slug = new URLSearchParams(location.search).get('c');
+    const active = colls.find(s => s.dataset.coll === slug) || colls[0];
+    colls.forEach(s => s.classList.toggle('active', s === active));
+    document.title = active.dataset.name + ' — Camilla Pimenta';
+    const crumb = document.getElementById('crumbNow');
+    crumb.textContent = active.dataset.name;
+    crumb.setAttribute('href', 'colecao.html?c=' + active.dataset.coll);
+    document.querySelectorAll('#otherGrid .other-card').forEach(card => {
+      card.style.display = card.dataset.coll === active.dataset.coll ? 'none' : '';
+    });
+
+    // Filtro por categoria (dentro da coleção ativa)
+    const chips = [...active.querySelectorAll('.chip')];
+    const cards = [...active.querySelectorAll('.p-card')];
+    const cnt = active.querySelector('.cnt');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      const cat = chip.dataset.cat;
+      let n = 0;
+      cards.forEach(card => {
+        const show = cat === 'todos' || card.dataset.cat === cat;
+        card.classList.toggle('hide', !show);
+        if(show) n++;
+      });
+      cnt.textContent = n;
+    }));
+  })();
+</script>
+<script src="shell.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

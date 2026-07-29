@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minha Conta — Camilla Pimenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FBFAF7;--bg-warm:#EDF2F0;--ink:#08332F;--muted:#7C8480;--line:#E1DCD1;
+    --accent:#005F59;--teal-dark:#003532;--sage:#79AEAB;--gold:#B0904C;
+    --serif:'Cormorant Garamond', Georgia, serif;--sans:'Jost', system-ui, sans-serif;
+    --pad: clamp(20px, 6vw, 120px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;line-height:1.6;cursor:none;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;}
+  .serif{font-family:var(--serif);font-weight:400;}
+
+  /* cursor */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+  .cursor-dot{width:7px;height:7px;background:#fff;}
+  .cursor-ring{width:42px;height:42px;border:1px solid rgba(255,255,255,.7);transition:width .3s,height .3s,background .3s,border-color .3s,opacity .3s;}
+  .cursor-ring.grow{width:74px;height:74px;background:rgba(255,255,255,.12);border-color:transparent;}
+  @media(hover:none),(max-width:900px){.cursor-dot,.cursor-ring{display:none;}body,a,button{cursor:auto;}}
+  a,button,input,label{cursor:none;}
+
+  .auth{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+
+  /* LEFT — editorial */
+  .auth-aside{position:relative;overflow:hidden;background:var(--teal-dark);}
+  .auth-aside img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;}
+  .auth-aside::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,48,46,.25),rgba(0,48,46,.55));}
+  .aside-top{position:absolute;z-index:2;top:38px;left:44px;}
+  .aside-top img{position:static;width:auto;height:26px;filter:brightness(0) invert(1);opacity:1;}
+  .aside-content{position:absolute;z-index:2;left:44px;right:44px;bottom:54px;color:#F4EFE6;}
+  .aside-content .deco{font-family:var(--serif);font-style:italic;font-size:5rem;line-height:0;color:var(--gold);display:block;height:.4em;}
+  .aside-content h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1.22;max-width:18ch;margin-bottom:18px;}
+  .aside-content span{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,239,230,.7);}
+
+  /* RIGHT — form */
+  .auth-main{display:flex;flex-direction:column;justify-content:center;padding:60px clamp(28px,5vw,88px);position:relative;}
+  .auth-back{position:absolute;top:30px;right:clamp(28px,5vw,88px);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:color .3s;}
+  .auth-back:hover{color:var(--ink);}
+  .auth-inner{width:100%;max-width:420px;margin:0 auto;}
+
+  .kicker{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:500;}
+  .auth-inner h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,3.6vw,3.2rem);line-height:1.02;margin:.18em 0 .1em;}
+  .auth-sub{color:var(--muted);font-size:.94rem;margin-bottom:34px;}
+
+  /* tabs */
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:34px;}
+  .tab{flex:1;background:none;border:0;padding:14px 0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);position:relative;transition:color .3s;}
+  .tab[aria-selected="true"]{color:var(--ink);}
+  .tab::after{content:"";position:absolute;left:0;bottom:-1px;height:1.5px;width:0;background:var(--accent);transition:width .4s cubic-bezier(.7,0,.2,1);}
+  .tab[aria-selected="true"]::after{width:100%;}
+
+  /* welcome promo */
+  .promo{display:flex;align-items:center;gap:14px;background:var(--bg-warm);border-left:2px solid var(--gold);padding:16px 18px;margin-bottom:28px;}
+  .promo .pct{font-family:var(--serif);font-size:2rem;color:var(--accent);line-height:1;}
+  .promo p{font-size:.86rem;color:#46524E;}
+  .promo p b{color:var(--ink);font-weight:500;}
+
+  /* fields */
+  .field{position:relative;margin-bottom:22px;}
+  .field input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;font-size:1rem;color:var(--ink);font-family:var(--sans);font-weight:300;transition:border-color .3s;}
+  .field input::placeholder{color:transparent;}
+  .field label{position:absolute;left:0;top:12px;color:var(--muted);font-size:1rem;pointer-events:none;transition:transform .3s,font-size .3s,color .3s;}
+  .field input:focus{outline:none;border-color:var(--accent);}
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label{transform:translateY(-22px);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+
+  .field-pass{position:relative;}
+  .toggle-pass{position:absolute;right:0;top:12px;background:none;border:0;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .3s;}
+  .toggle-pass:hover{color:var(--accent);}
+
+  .meta-row{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 26px;}
+  .check{display:flex;align-items:center;gap:9px;font-size:.8rem;color:var(--muted);}
+  .check input{width:15px;height:15px;accent-color:var(--accent);}
+  .forgot{font-size:.78rem;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .3s;}
+  .forgot:hover{border-color:var(--accent);}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 26px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background .4s,border-color .4s;}
+  .btn:hover{background:var(--accent);border-color:var(--accent);}
+
+  .divider{display:flex;align-items:center;gap:16px;margin:26px 0;color:var(--muted);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+  .btn-social{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:15px 26px;font-size:.74rem;letter-spacing:.12em;border:1px solid var(--line);background:none;color:var(--ink);transition:border-color .3s,background .3s;}
+  .btn-social:hover{border-color:var(--ink);}
+  .btn-social svg{width:18px;height:18px;}
+
+  .legal{font-size:.74rem;color:var(--muted);line-height:1.5;margin-top:22px;}
+  .legal a{color:var(--accent);border-bottom:1px solid transparent;transition:border-color .3s;}
+  .legal a:hover{border-color:var(--accent);}
+
+  .pane{display:none;}
+  .pane.active{display:block;animation:fade .5s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  @media(max-width:900px){
+    .auth{grid-template-columns:1fr;}
+    .auth-aside{display:none;}
+    .auth-main{min-height:100vh;}
+  }
+</style>
+</head>
+<body>
+
+<main class="auth" data-screen-label="Conta">
+  <!-- LEFT -->
+  <aside class="auth-aside">
+    <img src="images/necklace-pink.jpg" alt="Camilla Pimenta" />
+    <a class="aside-top" href="index.html"><img src="images/logo-gold.png" alt="Camilla Pimenta" /></a>
+    <div class="aside-content">
+      <span class="deco serif">&ldquo;</span>
+      <h2 class="serif">Cada peça nasce do encontro entre luz e matéria.</h2>
+      <span>Camilla Pimenta · Semijoias Artesanais</span>
+    </div>
+  </aside>
+
+  <!-- RIGHT -->
+  <section class="auth-main">
+    <a class="auth-back" href="index.html">← Voltar à loja</a>
+    <div class="auth-inner">
+      <p class="kicker">Minha Conta</p>
+      <h1 id="authTitle">Bem-vinda de volta</h1>
+      <p class="auth-sub" id="authSub">Acesse para acompanhar seus pedidos e desejos.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-pane="login">Entrar</button>
+        <button class="tab" role="tab" aria-selected="false" data-pane="signup">Criar conta</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="pane active" id="login" novalidate>
+        <div class="field">
+          <input type="email" id="li-email" placeholder=" " required />
+          <label for="li-email">E-mail</label>
+        </div>
+        <div class="field field-pass">
+          <input type="password" id="li-pass" placeholder=" " required />
+          <label for="li-pass">Senha</label>
+          <button type="button" class="toggle-pass" data-target="li-pass">Mostrar</button>
+        </div>
+        <div class="meta-row">
+          <label class="check"><input type="checkbox" /> Manter conectada</label>
+          <a class="forgot" href="#">Esqueci a senha</a>
+        </div>
+        <button class="btn" type="submit">Entrar</button>
+        <div class="divider">ou</div>
+        <button class="btn-social" type="button">
+          <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.4-1.7 4.1-5.5 4.1-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.9 3.3 14.7 2.3 12 2.3 6.9 2.3 2.8 6.4 2.8 11.9S6.9 21.7 12 21.7c5.7 0 9.5-4 9.5-9.7 0-.65-.07-1.15-.16-1.65H12z"/></svg>
+          Continuar com Google
+        </button>
+        <p class="legal">Ao entrar você concorda com os <a href="#">Termos</a> e a <a href="#">Política de Privacidade</a>.</p>
+      </form>
+
+      <!-- SIGNUP -->
+      <form class="pane" id="signup" novalidate>
+        <div class="promo">
+          <span class="pct serif">5%</span>
+          <p><b>Cupom de boas-vindas.</b> Ganhe 5% de desconto na sua primeira compra ao criar sua conta.</p>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <input type="text" id="su-first" placeholder=" " required />
+            <label for="su-first">Nome</label>
+          </div>
+          <div class="field">
+            <input type="text" id="su-last" placeholder=" " required />
+            <label for="su-last">Sobrenome</label>
+          </div>
+        </div>
+        <div class="field">
+          <input type="email" id="su-email" placeholder=" " required />
+          <label for="su-email">E-mail</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="su-phone" placeholder=" " />
+          <label for="su-phone">WhatsApp (opcional)</label>
+        </div>
+        <div class="field field-pass">
+          <input type="password" id="su-pass" placeholder=" " required />
+          <label for="su-pass">Crie uma senha</label>
+          <button type="button" class="toggle-pass" data-target="su-pass">Mostrar</button>
+        </div>
+        <label class="check" style="margin-bottom:24px;"><input type="checkbox" /> Quero receber novidades e ofertas exclusivas</label>
+        <button class="btn" type="submit">Criar conta e resgatar 5%</button>
+        <p class="legal">Ao criar sua conta você concorda com os <a href="#">Termos</a> e a <a href="#">Política de Privacidade</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panes = { login: document.getElementById('login'), signup: document.getElementById('signup') };
+  const title = document.getElementById('authTitle');
+  const sub = document.getElementById('authSub');
+  const copy = {
+    login: ['Bem-vinda de volta', 'Acesse para acompanhar seus pedidos e desejos.'],
+    signup: ['Crie sua conta', 'Cadastre-se e ganhe 5% na sua primeira compra.']
+  };
+  function selectTab(name){
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.pane === name)));
+    Object.entries(panes).forEach(([k,el]) => el.classList.toggle('active', k === name));
+    title.textContent = copy[name][0];
+    sub.textContent = copy[name][1];
+  }
+  tabs.forEach(t => t.addEventListener('click', () => selectTab(t.dataset.pane)));
+  // open on signup if arriving with #cadastro
+  if(location.hash === '#cadastro') selectTab('signup');
+
+  // Show/hide password
+  document.querySelectorAll('.toggle-pass').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Ocultar' : 'Mostrar';
+    });
+  });
+
+  // Submit feedback (demo)
+  document.querySelectorAll('.pane').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = form.querySelector('.btn');
+      const t = btn.textContent;
+      btn.textContent = form.id === 'signup' ? 'Conta criada ✓' : 'Entrando ✓';
+      btn.style.background = 'var(--accent)'; btn.style.borderColor = 'var(--accent)';
+      setTimeout(()=>{ btn.textContent = t; btn.style.background=''; btn.style.borderColor=''; }, 1800);
+    });
+  });
+
+  // Custom cursor
+  (function(){
+    if (matchMedia('(hover:none)').matches || window.innerWidth < 900) return;
+    const dot = document.createElement('div'); dot.className = 'cursor-dot';
+    const ring = document.createElement('div'); ring.className = 'cursor-ring';
+    document.body.append(dot, ring);
+    let mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+    addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+    (function loop(){ rx += (mx-rx)*0.18; ry += (my-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,input,label').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('grow'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('grow'));
+    });
+  })();
+</script>
+
+</body>
+</html>
